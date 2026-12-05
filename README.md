@@ -27,11 +27,6 @@ Or run everything at once with `python reproduce.py all`. Results are written to
 | `abm/`, `abm_experiments/` | the agent-based model (C) and its experiments |
 | `tests/` | unit tests |
 
-## macOS note
-If compiling `abm/abm.c` fails with `tapi error: ... unknown architecture`, point the compiler at an older SDK and rerun:
-```
-export SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX15.4.sdk
-```
 
 ## Citation
 DOI: to be added.
