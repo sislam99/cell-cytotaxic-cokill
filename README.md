@@ -1,6 +1,6 @@
 # Repairable damage makes cytotoxic killing cooperative
 
-Code to reproduce the results and figures: a stochastic model of tumor-cell damage under repeated, repairable cytotoxic attacks, its exact theory, and a two-dimensional agent-based model.
+A stochastic model of tumor-cell damage under repeated, repairable cytotoxic attacks, its exact theory, and a two-dimensional agent-based model.
 
 ![Figure 1](docs/fig1.png)
 
@@ -12,10 +12,10 @@ A C compiler (`gcc`) is also needed for the agent model.
 
 ## Reproduce
 ```
-python reproduce.py test      # unit tests, ~30 s
-python reproduce.py abm       # agent-model simulations, ~45 min
-python reproduce.py data      # analytic and numerical results, ~10 min
-python reproduce.py figures   # figures and tables, ~1 min
+python reproduce.py test      # unit tests
+python reproduce.py abm       # agent-model simulations
+python reproduce.py data      # analytic and numerical results
+python reproduce.py figures   # figures and tables
 ```
 Or run everything at once with `python reproduce.py all`. Results are written to `results/` and figures to `output/figs/`. All random computations use fixed seeds.
 
