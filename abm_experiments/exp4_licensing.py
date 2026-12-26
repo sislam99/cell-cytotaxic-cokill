@@ -1,9 +1,9 @@
-"""E4: cytokine licensing and checkpoint blockade.
- (A) accuracy of the closed-form optimum f* (Corollary 1) on random sink-dominated parameter draws;
- (B) THEORY-GUIDED DESIGN: scan 192 compositions with the mean-field theory and keep the one that maximises the smallest of
-     (best interior margin, -margin at f=0, -margin at f=1).  This is a deliberately favourable scenario for the effect
-     under test; the full scan is saved so that the selection can be audited, and exp10 tests random compositions;
- (C) ABM test of the design with pooled-cytokine licensing; elimination probabilities are given with Wilson intervals.
+"""Cytokine licensing and checkpoint blockade.
+ (A) accuracy of the closed-form optimum f* on random sink-dominated parameter draws;
+ (B) scan of 192 compositions with the mean-field theory, keeping the one that maximises the smallest of
+     (best interior margin, -margin at f=0, -margin at f=1); this is deliberately a favourable case, and the full scan
+     is saved so that the selection can be checked;
+ (C) agent-model test of that composition with pooled-cytokine licensing; elimination probabilities with Wilson intervals.
 zeta is read from results/calibration.json.   usage: python exp4_licensing.py [nrep=30] [dt=1.0]"""
 from common import *
 from cokill import Params, abm, licensing, stats

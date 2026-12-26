@@ -3,7 +3,6 @@ n*(q1) curves, elasticities, and the literature-anchored uncertainty band.  Resu
 Writes results/threshold.json and results/band_samples.json."""
 from common import *
 from cokill import literature as lit, calib, pdmp, branching
-from cokill.params import Params
 from cokill.sensitivity import elasticities
 from scipy.stats import qmc, spearmanr
 T0_ = time.time(); BUDGET = float(os.environ.get("BUDGET", 230))

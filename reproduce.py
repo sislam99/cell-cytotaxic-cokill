@@ -32,8 +32,7 @@ def abm_jobs():
     J += [("calibration.json", "calibrate.py", [])]
     J += [(f, "abm_Erefine.py", a) for f, a in DT.items()] + [(f, "abm_Erefine.py", a) for f, a in DT_OTHER.items()]
     J += [("dt_analysis.json", "dt_analysis.py", []), ("exp4_blockade.json", "exp4_licensing.py", ["30", "1.0"])]
-    J += [("abm_killrate_v10_dt0.5.json", "abm_killrate.py", ["40", "10", "0.5"]), ("exp2.json", "exp2_branching.py", []), ("exp2b_extinction.json", "exp2b_extinction.py", []),
-          ("exp5b_search.json", "exp5b_search.py", []), ("exp9_density.json", "exp9_density.py", [])]
+    J += [("exp2.json", "exp2_branching.py", []), ("exp2b_extinction.json", "exp2b_extinction.py", []), ("exp9_density.json", "exp9_density.py", [])]
     return J
 if cmd[0] == "test": sys.exit(subprocess.call([sys.executable, "-m", "unittest", "discover", "-s", "tests"], cwd=HERE))
 if cmd[0] == "list":

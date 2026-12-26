@@ -1,7 +1,7 @@
-/* GrammarABM: minimal spatial agent-based model implementing the cell-behaviour-grammar rules relevant to
- * cytotoxic attack (Johnson et al., Cell 2025, SI): effector attack with exponential duration, additive damage
+/* Minimal spatial agent-based model of cytotoxic attack, following the cell-behaviour rules of
+ * Johnson et al., Cell 2025 (SI): effector attack with exponential duration, additive damage
  * with exponential repair, Hill-threshold apoptosis, speed arrest on contact, optional cytokine-licensed attack rates.
- * NOT PhysiCell: tumour cells are immobile and mechanics-free; periodic square box. Units: min, micrometre.
+ * Tumour cells are immobile and mechanics-free; periodic square box. Units: min, micrometre.
  * Build: gcc -O2 -shared -fPIC -o libabm.so abm.c -lm        */
 #include <math.h>
 #include <stdint.h>

@@ -1,5 +1,5 @@
-"""Tests of the new components: calibration, the universal collapse, the separatrix, exact escape probabilities (against Gillespie), and the
-Gaussian finite-size theory.  Run: python -m unittest discover -s tests"""
+"""Tests of the calibration, the universal collapse, the separatrix, exact escape probabilities (against Gillespie)
+and the Gaussian finite-size theory.  Run: python -m unittest discover -s tests"""
 import os, sys, unittest
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))

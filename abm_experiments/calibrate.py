@@ -1,14 +1,12 @@
-"""Calibrate the single spatial-amplification factor zeta on ONE ABM condition and predict E50 in the other four.
-Pools the coarse sweeps (abm_Esweep.py) and the refinement runs (abm_Erefine.py, dt = 1).  Analysis choices, fixed here:
-  * ABM E50: maximum-likelihood logistic regression of elimination (final size < 50 at 16 000 min) on ln E, with a
-    95% profile-likelihood interval; the linear-interpolation estimator of the first version is kept for comparison;
-  * theory threshold E_*: effector number at which the per-capita growth rate at T0 vanishes (the 50% point of the exact
-    escape probability, eq. (esc), is computed as well and differs by < 0.5 effectors);
-  * arrested fraction theta: the ABM value in the first 2000 min, interpolated to the ABM's own E50 (the same theta is
-    used to calibrate zeta and to predict, so that the calibration condition is reproduced exactly);
+"""Calibrate the spatial amplification factor zeta on one agent-model condition and predict E50 in the other four.
+Pools the coarse sweeps (abm_Esweep.py) and the refinement runs (abm_Erefine.py, dt = 1).
+  * Agent-model E50: maximum-likelihood logistic regression of elimination (final size < 50 at 16 000 min) on ln E,
+    with a 95% profile-likelihood interval; the linear-interpolation estimator is reported for comparison.
+  * Theory threshold E_*: effector number at which the per-capita growth rate at T0 vanishes.
+  * Arrested fraction theta: the agent-model value in the first 2000 min, interpolated to that condition's E50.
   * zeta is calibrated on (beta, T0) = (0.03, 300); every other condition is out of sample.
-Also reported: calibration on each condition in turn, the effect of the analysis variants, transition widths, horizon
-sensitivity.   usage: python calibrate.py   ->  results/calibration.json"""
+Also reported: calibration on each condition in turn, alternative analysis choices, transition widths and
+sensitivity to the observation time.   usage: python calibrate.py   ->  results/calibration.json"""
 from common import *
 from cokill import Params, stats
 from cokill import population as pop
@@ -16,7 +14,6 @@ from scipy.optimize import brentq
 from scipy import stats as sst
 p = Params(); kt = killtable(p); L = 500.0; Area = L * L; Rc = 18.0; K = 1500.0; Tatt = p.T
 conds = [(0.03, 300), (0.015, 300), (0.03, 500), (0.06, 300), (0.03, 150)]; REF = conds[0]
-PUBLISHED_ZETA = 1.313
 def load_pooled(a, T0):
     """E -> (k, n, theta*n) pooled over the coarse sweep and the refinement."""
     pool = {}
@@ -41,8 +38,8 @@ for c in conds:
     D[c]["theta_near"] = float(np.interp(lg["E50"], E, th))
 def theta_rule(c, rule, e50):
     d = D[c]
-    if rule == "all": return float(d["th"].mean())              # first version: unweighted mean over every tested E (calibration)
-    if rule == "first6": return float(d["th"][:6].mean())       # first version: mean over the six smallest E (prediction)
+    if rule == "all": return float(d["th"].mean())              # unweighted mean over every tested E
+    if rule == "first6": return float(d["th"][:6].mean())       # mean over the six smallest E
     if rule == "near": return float(np.interp(e50, d["E"], d["th"]))
     if rule == "one": return 1.0
 cal = {"conditions": [], "pooled_runs": {f"{c[0]}_{c[1]}": int(D[c]["n"].sum()) for c in conds}}
@@ -93,7 +90,6 @@ for j in conds:
 M = np.array(M); off = np.array([[M[i, j] for j in range(5) if j != i] for i in range(5)])
 cal["loo"] = dict(zetas=zs, matrix=M.tolist(), mean_abs_offdiag=float(np.mean(np.abs(off))), max_abs_offdiag=float(np.max(np.abs(off))),
                   mean_abs_by_calibration=[float(np.mean(np.abs(off[i]))) for i in range(5)])
-zall = fit_zeta  # least squares in log E over all five conditions
 from scipy.optimize import minimize_scalar
 fz = lambda z: sum(np.log(Estar(c[1], c[0], th[c], z) / e50[c]) ** 2 for c in conds)
 zg = minimize_scalar(fz, bounds=(0.8, 2.0), method="bounded").x
@@ -110,7 +106,6 @@ for est in ["interp", "logit"]:
         errs = [Estar(c[1], c[0], tv[c], zv) / E50v[c] - 1 for c in conds[1:]]
         var.append(dict(estimator=est, theta_rule=rule, zeta=zv, errors=errs, mean_abs=float(np.mean(np.abs(errs))), max_abs=float(np.max(np.abs(errs)))))
 cal["variants"] = var
-cal["published"] = dict(zeta=PUBLISHED_ZETA, errors=[-0.068, -0.021, 0.021, -0.028], note="first version: zeta fitted with unweighted mean theta over all E, predictions with mean over six smallest E")
 print("variants: max|err| %.1f-%.1f%%, mean|err| %.1f-%.1f%%" % (100 * min(v["max_abs"] for v in var), 100 * max(v["max_abs"] for v in var), 100 * min(v["mean_abs"] for v in var), 100 * max(v["mean_abs"] for v in var)), flush=True)
 # ------------------------------------------------------------------ horizon (refinement runs only: same runs read at several times)
 hz = {}

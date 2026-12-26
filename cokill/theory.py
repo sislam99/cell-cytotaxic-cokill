@@ -5,7 +5,7 @@ from scipy.optimize import minimize_scalar
 from .params import Params, DEFAULT
 
 def cumulant(n, Lam, p: Params = DEFAULT):
-    """Exact stationary cumulants of damage, Theorem 1."""
+    """Exact stationary cumulants of damage."""
     prod = np.prod([1 + j * p.q for j in range(1, n)]) if n > 1 else 1.0
     return Lam * factorial(n - 1) * p.T ** n / (p.rho * prod) * p.rAD ** n
 

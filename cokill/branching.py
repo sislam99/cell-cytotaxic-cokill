@@ -14,7 +14,7 @@ def lam_malthus(Lam, p: Params = DEFAULT):
     return brentq(f, lo, hi, xtol=1e-13) - r
 
 def critical_load(p: Params = DEFAULT, lo=0.002, hi=0.5):
-    """Lambda_r: unique load with phi_Lambda(r)=1/2 (Theorem 3)."""
+    """Lambda_r: unique load with phi_Lambda(r)=1/2."""
     return brentq(lambda L: phi(L, p.r, p) - 0.5, lo, hi, xtol=1e-9)
 
 def extinction_probability(Lam, p: Params = DEFAULT):

@@ -3,7 +3,6 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.optimize import brentq
 from scipy.stats import poisson
-from .params import Params, DEFAULT
 
 # ---------------- contact closures -----------------
 def holling_factor(a, c, Tatt):
@@ -29,10 +28,6 @@ def per_capita(T, E, a, kill, r, K, Tatt, Area=None, Rc=0.0, saturate=True, thet
     Lam = load_per_cell(T, E, a, Tatt, mc=mc, saturate=saturate, theta=theta)
     return r * (1 - np.asarray(T, float) / K) - kill(Lam)
 
-def zeros_of(F, K, n=3000):
-    Ts = np.logspace(0, np.log10(K), n); v = F(Ts)
-    idx = np.where(np.sign(v[:-1]) * np.sign(v[1:]) < 0)[0]
-    return [brentq(lambda x: float(F(np.array([x]))[0]), Ts[i], Ts[i + 1]) for i in idx]
 
 def integrate(T0, E, a, kill, r, K, Tatt, Area=None, Rc=0.0, saturate=True, tend=20000.0, theta=1.0, npts=201):
     f = lambda t, y: y * per_capita(np.maximum(y, 1e-9), E, a, kill, r, K, Tatt, Area, Rc, saturate, theta)
@@ -69,10 +64,6 @@ def percap_refined(T, E, a, Tatt, kt, r, K, Area, Rc, theta=1.0, gain=1.0):
     T = np.asarray(T, float)
     return r * (1 - T / K) - k_eff_contact(T, E, a, Tatt, kt, Area, Rc, theta, gain)
 
-def zeros_refined(E, a, Tatt, kt, r, K, Area, Rc, theta=1.0, n=400, gain=1.0):
-    Ts = np.logspace(0, np.log10(K), n); v = percap_refined(Ts, E, a, Tatt, kt, r, K, Area, Rc, theta, gain)
-    idx = np.where(np.sign(v[:-1]) * np.sign(v[1:]) < 0)[0]
-    return [brentq(lambda x: float(percap_refined(np.array([x]), E, a, Tatt, kt, r, K, Area, Rc, theta, gain)[0]), Ts[i], Ts[i + 1]) for i in idx]
 
 def escape_probability_refined(T0, E, a, Tatt, kt, r, K, Area, Rc, theta=1.0, Nup=None, gain=1.0):
     Nup = int(Nup or 0.8 * K); T = np.arange(1, Nup + 1, dtype=float)

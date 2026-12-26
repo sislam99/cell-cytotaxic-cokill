@@ -1,11 +1,10 @@
-"""Redrawn Figures 1-5 and S1 (layout/style revision; the data are read from results/ exactly as in make_figures.py).
-Changes: new schematic in Fig. 1A; equal, balanced panel boxes in every figure; consistent log-axis labels; de-cluttered legends/annotations.
+"""Figures 1-5 and S1 from the data in results/.
 Output: output/figs/*.pdf, *.png and output/figs/svg/*.svg"""
 from common import *
 import matplotlib as mpl
 mpl.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Circle, FancyBboxPatch, FancyArrowPatch, Arc, Ellipse
+from matplotlib.patches import Circle, FancyBboxPatch, FancyArrowPatch, Ellipse
 from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter, MaxNLocator
 OI = dict(black="#000000", orange="#E69F00", sky="#56B4E9", green="#009E73", yellow="#F0E442", blue="#0072B2", vermil="#D55E00", purple="#CC79A7", grey="#7f7f7f")
 CP, CW = OI["blue"], OI["vermil"]

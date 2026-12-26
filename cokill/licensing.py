@@ -1,6 +1,5 @@
-"""Cytokine licensing and checkpoint-blockade analysis (Section 7)."""
+"""Cytokine licensing and checkpoint blockade."""
 import numpy as np
-from scipy.optimize import brentq
 
 def pool_P(S, U, C0):
     return S / (S + U + C0)
@@ -22,14 +21,10 @@ def Q_of_f(f, H0, L0, g, sM, UC, ab=3.33e-4, aM=0.1, KP=0.1, Tatt=None, z=None):
     return L * a, P
 
 def f_star_analytic(H0, L0, g, sM):
-    """Closed-form optimum in the sink-dominated regime (Corollary)."""
+    """Closed-form optimum in the sink-dominated regime."""
     return (H0 + sM + 0.1 * g - 1.7 * L0) / (2.7 * H0)
 
 def f_star_numeric(H0, L0, g, sM, UC, **kw):
     fs = np.linspace(0, 1, 2001); q = np.array([Q_of_f(f, H0, L0, g, sM, UC, **kw)[0] for f in fs])
     return fs[np.argmax(q)], q.max() / q[0], q[-1] / q[0]
 
-def threshold_with_sink(zQfun, Lr, Tmax=1e6):
-    """Unique root T* of Lambda(T)=Lr when Lambda(T)=zQ(T)/T with Q decreasing in T (sink): LHS decreasing, RHS increasing."""
-    g = lambda T: zQfun(T) / T - Lr
-    return brentq(g, 1e-6, Tmax)

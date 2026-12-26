@@ -1,7 +1,7 @@
-"""E2: validate the Malthusian parameter, critical load and extinction probability against exact branching simulations."""
+"""Malthusian parameter, critical load and extinction probability against exact simulations of the branching process."""
 from common import *
 from cokill import Params
-from cokill.branching import lam_malthus, simulate_bh, growth_rate, critical_load, extinction_probability
+from cokill.branching import lam_malthus, simulate_bh, growth_rate, extinction_probability
 p = Params(); out = {"malthus": []}; t0 = time.time()
 for Lam in [0.006, 0.01, 0.014, 0.02, 0.03]:
     th_ = lam_malthus(Lam, p); sims = {}

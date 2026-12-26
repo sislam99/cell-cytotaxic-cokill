@@ -1,11 +1,10 @@
-"""Refinement of the threshold sweeps (second stage).  The first stage (abm_Esweep.py) used 20-24 runs per effector
-number on a coarse grid; this stage adds runs on a finer grid around the observed transition.  Both stages are pooled
-in calibrate.py.  Every run records the tumour size at several horizons so that the effect of the finite observation
-time can be quantified, and the experiment can be repeated at a smaller time step (dt) to test numerical convergence.
+"""Second-stage threshold runs on a finer grid of effector numbers around the transition seen in abm_Esweep.py.
+Both stages are pooled in calibrate.py. Each run records the tumour size at several observation times, and the
+experiment can be repeated at a smaller time step to check numerical convergence.
 
 usage: python abm_Erefine.py a T0 nrep E1,E2,... [dt=1.0] [tend=24000]  ->  results/abm_Erefine_a{a}_T{T0}_dt{dt}.json
-Every effector number is checkpointed in results/_cache/ as soon as it is finished, so an interrupted run resumes
-where it stopped.  Seeds are 100000 + 997*E + s (s < nrep) and never coincide with those of abm_Esweep.py (31*E + s)."""
+Each effector number is checkpointed in results/_cache/, so an interrupted run resumes where it stopped.
+Seeds are 100000 + 997*E + s (s < nrep) and never coincide with those of abm_Esweep.py (31*E + s)."""
 from common import *
 from cokill import Params, abm
 a = float(sys.argv[1]); T0 = int(sys.argv[2]); nrep = int(sys.argv[3]); Es = [int(x) for x in sys.argv[4].split(",")]

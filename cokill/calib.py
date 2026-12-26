@@ -1,5 +1,4 @@
 """Calibration of the unmeasured damage threshold to an imaging observable: the lethality of an isolated attack."""
-import numpy as np
 from scipy.optimize import brentq
 from .pdmp import kappa
 

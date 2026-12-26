@@ -1,14 +1,13 @@
-"""Small statistics toolbox for the ABM comparisons (numpy/scipy only).
+"""Small statistics toolbox for the agent-model comparisons (numpy/scipy only).
 
 * wilson_ci / clopper_pearson   binomial confidence intervals for an elimination probability k/n
 * fit_logistic                  binomial GLM  logit P = a + b*x  (x = log E), by Newton / Fisher scoring
 * e50_logistic                  E50 = exp(-a/b) with a profile-likelihood confidence interval
-* e50_interpolated              the linear-interpolation estimator used in the first version of the paper
+* e50_interpolated              linear-interpolation estimator of E50 (for comparison)
 * width_logistic                width of the transition, E_90/E_10 ratio, from the same fit
 
-All functions take the *counts* (k eliminated out of n runs) at each tested effector number, never only the
-proportions, so that sample size enters every interval.
-"""
+All functions take the counts (k eliminated out of n runs) at each tested effector number, not only the
+proportions, so that sample size enters every interval."""
 import numpy as np
 from scipy import stats, optimize
 
@@ -88,7 +87,7 @@ def e50_logistic(E, k, n, level=0.95, log_scale=True, b_max=2000.0):
 
 
 def e50_interpolated(E, P):
-    """First E at which the observed proportion crosses 1/2 (linear interpolation); the estimator of the first version."""
+    """First E at which the observed proportion crosses 1/2 (linear interpolation)."""
     E = np.asarray(E, float); P = np.asarray(P, float)
     for i in range(len(E) - 1):
         if P[i] < 0.5 <= P[i + 1]:

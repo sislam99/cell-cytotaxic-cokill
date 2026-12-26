@@ -18,8 +18,6 @@ def lifetimes(Lam, p: Params = DEFAULT, N=4000, dt=0.5, tmax=6000.0, seed=0, kil
             samp.append(D.copy())
     return tau, (np.concatenate(samp) if samp else None)
 
-def phi_mc(Lam, s, p=DEFAULT, **kw):
-    tau, _ = lifetimes(Lam, p, **kw); v = np.exp(-s * tau); return v.mean(), v.std() / np.sqrt(len(v))
 
 def stationary_damage(Lam, p=DEFAULT, N=3000, tmax=3000.0, seed=0):
     _, D = lifetimes(Lam, p, N=N, tmax=tmax, seed=seed, kill=False); return D

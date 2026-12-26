@@ -30,3 +30,7 @@ Or run everything at once with `python reproduce.py all`. Results are written to
 
 ## Citation
 DOI: to be added.
+
+
+## License
+MIT (see `LICENSE`).

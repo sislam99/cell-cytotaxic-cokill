@@ -1,8 +1,7 @@
-"""Time-step sensitivity of the ABM thresholds and of the calibrated spatial factor (no extrapolation to dt -> 0: the thresholds are not linear in dt).
-For each time step dt in {1, 0.5, 0.25} min the refinement runs (same protocol: 16 000-min outcome, logistic E50) give the
-reference threshold E50 and, with the arrested fraction at that E50, the amplification zeta calibrated on the reference
-condition.  Where the other conditions were also run at dt (0.06,300 and 0.03,150) the held-out error of the theory is
-recomputed with the zeta of the same dt.  A linear extrapolation in dt gives the value at dt -> 0.
+"""Time-step sensitivity of the agent-model thresholds and of the calibrated spatial factor.
+For each time step dt in {1, 0.5, 0.25} min the refinement runs (16 000-min outcome, logistic E50) give the reference
+threshold E50 and the factor zeta calibrated at that dt. Where other conditions were also run at that dt, the
+out-of-sample error is recomputed with the zeta of the same dt. Only measured values are reported (no extrapolation to dt -> 0).
 usage: python dt_analysis.py -> results/dt_analysis.json"""
 from common import *
 from cokill import Params, stats

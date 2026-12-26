@@ -20,7 +20,7 @@ for sd in range(200):
     P_ = path(0.04, sd)
     if P_["death"] and 200 < P_["t"][-1] < 450: break
 print("sample path seed", sd, "death at", P_["t"][-1])
-# ---- exact density by Fourier inversion of the characteristic function exp(cgf(i w)) (Theorem 1)
+# ---- exact density by Fourier inversion of the characteristic function exp(cgf(i w))
 mp.mp.dps = 120
 nu = mp.mpf(p.rho) * mp.mpf(p.T); a_ = 1 / nu
 def Kfun(theta):                       # cgf series, recursion t_n = x^n / (n Gamma(n+a)); a must be a multiprecision number

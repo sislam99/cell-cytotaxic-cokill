@@ -1,7 +1,7 @@
-"""Application 2: size-dependent control, tipping point, critical slowing down, finite-size escape.  Writes results/tipping.json"""
+"""Size-dependent control, tipping point, critical slowing down and finite-size escape.  Writes results/tipping.json"""
 from common import *
-from cokill.closure import Collapse, GrowthCurve
-from cokill import stochastic as st, branching, literature as lit
+from cokill.closure import Collapse
+from cokill import stochastic as st, branching
 t0 = time.time(); P = sets(); out = {}
 H = 60.0   # minutes per hour
 for key in ("W", "P"):

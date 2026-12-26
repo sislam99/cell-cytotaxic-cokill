@@ -2,7 +2,7 @@
 quantities: asymptotic kill rate kappa, annealed rate, Laplace transform phi_Lambda(s)=E exp(-s tau), mean lifetime.
 
 State: n attackers (M/M/inf with arrival Lam, service rate 1/T) and damage D with flow dD/dt = rAD*n - rho*D.
-Death hazard a(D). Discretisation: first-order upwind in D (see Appendix of the paper)."""
+Death hazard a(D). Discretisation: first-order upwind in D (Supplement, Note S5)."""
 import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sla
 from functools import lru_cache
 from .params import Params, DEFAULT

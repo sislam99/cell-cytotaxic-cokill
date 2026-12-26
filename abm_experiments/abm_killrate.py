@@ -1,10 +1,9 @@
-"""E2: direct measurement of the population kill rate in the ABM (division off) versus the finite-source closure.
-For each (E, T0) the ABM log-slope of the replicate-mean tumour size over 300-800 min is compared with
-  (i)  the closure evaluated at the geometric-mean tumour size of that window  (Tmid; as in the first version),
-  (ii) the closure integrated as an ODE from T0 and read with the same estimator (the closure does not have to be
-       evaluated at one tumour size although the tumour shrinks during the window),
-each with the asymptotic-kill-rate table (b -> 0, the closure for a non-dividing population) and, for comparison,
-with the Malthusian table at b = 7.2e-4 used in the first version.  95% intervals: bootstrap over replicates.
+"""Population kill rate measured in the agent model (division off) against the finite-source closure.
+For each (E, T0) the log-slope of the replicate-mean tumour size over 300-800 min is compared with
+  (i)  the closure evaluated at the geometric-mean tumour size of that window, and
+  (ii) the closure integrated as an ODE from T0 and read with the same estimator,
+each with the asymptotic kill-rate table (b -> 0, the closure for a non-dividing population) and, for comparison,
+with the Malthusian table. 95% intervals: bootstrap over replicates.
 usage: python abm_killrate.py [nrep=40] [speed=10] [dt=1.0] -> results/abm_killrate_v{speed}[_dt{dt}].json"""
 from common import *
 from cokill import Params, abm

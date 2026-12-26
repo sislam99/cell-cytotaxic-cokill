@@ -1,8 +1,7 @@
-"""E3b: probability of tumour elimination versus effector number E at fixed T0 (ABM) and the mean-field prediction.
+"""Probability of tumour elimination against effector number E at fixed T0 (agent model), with the mean-field prediction.
 usage: python abm_Esweep.py a T0 [nrep] [speed]   -> results/abm_Esweep_a{a}_T{T0}.json"""
 from common import *
 from cokill import Params, abm
-from cokill import population as pop
 a = float(sys.argv[1]); T0 = int(sys.argv[2]); nrep = int(sys.argv[3]) if len(sys.argv) > 3 else 24; speed = float(sys.argv[4]) if len(sys.argv) > 4 else 10.0
 p = Params(); kt = killtable(p); L = 500.0; Area = L * L; Rc = 18.0; K = 1500.0; tend = 16000
 Es = [int(x) for x in np.linspace(40, 140, 11)] if len(sys.argv) <= 5 else [int(x) for x in sys.argv[5].split(",")]

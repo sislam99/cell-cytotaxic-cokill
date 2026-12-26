@@ -1,4 +1,4 @@
-"""Additional analyses from the agent-based model (stored runs; see README for the commands that regenerate them).
+"""Agent-model analyses from the stored runs in results/abm_cache.
 Writes results/abm.json: kill-rate closure, effector thresholds, time-step dependence, cytokine-licensing window."""
 from common import *
 t0 = time.time()

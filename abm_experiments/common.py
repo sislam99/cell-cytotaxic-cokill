@@ -7,11 +7,6 @@ def save_json(name, obj):
     with open(os.path.join(RES, name), "w") as f: json.dump(obj, f, indent=1, default=float)
 def load_json(name):
     with open(os.path.join(RES, name)) as f: return json.load(f)
-def killlaw(p=None):
-    from cokill import Params
-    from cokill.branching import KillLaw
-    p = p or Params()
-    return KillLaw.build(p, cache=os.path.join(RES, "killlaw_default.npz" if p == Params() else "killlaw_tmp.npz"))
 def killtable(p=None):
     from cokill import Params
     from cokill.engset import KillTable
